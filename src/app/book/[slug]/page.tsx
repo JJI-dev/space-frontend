@@ -8,7 +8,8 @@ import { notFound } from 'next/navigation'
 import BookDetailClient from './BookDetailClient'
 
 export function generateStaticParams() {
-  return books.flatMap((b) => [{ slug: b.slug }, { slug: b.id }])
+  // slug가 비어 있는 책(위시 등)은 id 주소로만 만든다
+  return books.flatMap((b) => (b.slug ? [{ slug: b.slug }, { slug: b.id }] : [{ slug: b.id }]))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

@@ -1016,21 +1016,7 @@ export const books: Book[] = [
     category: '소설',
     coverUrl: 'https://image.yes24.com/goods/176521109/XL8',
   },
-  {
-    id: '70',
-    slug: '',
-    title: '지구에서 한아뿐',
-    author: '애거서 크리스티',
-    publisher: '은행나무',
-    startDate: '',
-    readDate: '',
-    rating: 0,
-    type: '위시',
-    firstImpression: '청소년들의 청춘이야기?',
-    summary: '',
-    category: '소설',
-    coverUrl: 'https://image.yes24.com/goods/176521109/XL8',
-  },
+
   
 ];
 
