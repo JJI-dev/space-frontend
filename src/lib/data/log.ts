@@ -83,5 +83,15 @@ export const LOG_POSTS: LogPost[] = [
       thumb: '/log/sql-for-pm.jpg',
       color: '#007A55',
       textColor: '#FFFFFF',
+    },
+    {
+      id: '9',
+      slug: 'ai-prompt-planning',
+      category: 'Tech',
+      title: 'AI 프롬프트는 어떻게 써야할까? - 기획편',
+      excerpt: '프롬프트를 잘 쓰기 위한 기본 원칙을 정리합니다.',
+      date: '2026.11.20',
+      tags: ['#AI', '#프롬프트'],
+      color: '#B31B1B',
     }
   ]

@@ -63,7 +63,7 @@ export default function LogPage() {
               <div className={styles.thumb}>
                 {post.thumb
                   ? <img src={post.thumb} alt={post.title} />
-                  : <div className={styles.thumbPlaceholder} />
+                  : <div className={styles.thumbPlaceholder} style={post.color ? { background: post.color } : undefined} />
                 }
               </div>
               <div className={styles.body}>
