@@ -6,7 +6,6 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import { LIFE_POSTS } from '@/lib/data/index'
 import { notFound } from 'next/navigation'
 import LifeDetailClient from './LifeDetailClient'
-import styles from './detail.module.css'
 
 export function generateStaticParams() {
   return LIFE_POSTS.flatMap((p) => [{ slug: p.slug }, { slug: p.id }])
@@ -76,7 +75,7 @@ export default async function LifeDetailPage({ params }: { params: Promise<{ slu
         </p>
         
         {/* ✨ 주소가 /life 로 수정되었습니다! */}
-        <Link href="/life" className={styles.backBtn}>
+        <Link href="/life" style={{ display: 'inline-block', padding: '12px 24px', background: 'var(--black)', color: 'var(--white)', borderRadius: '100px', fontSize: '14px', fontWeight: 600 }}>
           목록으로 돌아가기
         </Link>
       </div>
@@ -87,18 +86,9 @@ export default async function LifeDetailPage({ params }: { params: Promise<{ slu
 
   const { content } = matter(fileContent)
 
-  const components = {
-    h2: (props: any) => <h2 className={`${styles.h2} ${styles.revealOnScroll}`} {...props} />,
-    h3: (props: any) => <h3 className={`${styles.h3} ${styles.revealOnScroll}`} {...props} />,
-    p: (props: any) => <p className={`${styles.p} ${styles.revealOnScroll}`} {...props} />,
-    ol: (props: any) => <ol className={`${styles.ol} ${styles.revealOnScroll}`} {...props} />,
-    pre: (props: any) => <pre className={`${styles.codeBlock} ${styles.revealOnScroll}`} {...props} />,
-    
-  }
-
   return (
     <LifeDetailClient post={post} allPosts={LIFE_POSTS}>
-      <MDXRemote source={content} components={components} />
+      <MDXRemote source={content} />
     </LifeDetailClient>
   )
 }

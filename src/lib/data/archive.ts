@@ -59,7 +59,7 @@ export const ARCHIVE_ITEMS_BY_CATEGORY: Record<ArchiveItemCategory, ArchiveItem[
     { id: '86', tab: 'site', category: '에이전시', name: 'VINYLC', url: 'https://www.vinylc.com/ko/main', desc: '에이전시', favicon: '', preview: '' },
     { id: '87', tab: 'site', category: '에이전시', name: 'pulip', url: 'https://www.pulip.com/', desc: '에이전시', favicon: '', preview: '' },
     { id: '88', tab: 'site', category: '에이전시', name: '스튜디오제이티', url: 'https://studio-jt.co.kr/', desc: '에이전시', favicon: '', preview: '' },
-    { id: '89', tab: 'site', category: '에이전시', name: '잇다소프트', url: 'https://itddaa.com/index.php', desc: '에이전시', favicon: '', preview: '' },
+    { id: '91', tab: 'site', category: '에이전시', name: '잇다소프트', url: 'https://itddaa.com/index.php', desc: '에이전시', favicon: '', preview: '' },
     
   ],
   '개발': [],
@@ -90,7 +90,7 @@ export const ARCHIVE_ITEMS_BY_CATEGORY: Record<ArchiveItemCategory, ArchiveItem[
     { id: '34', tab: 'site', category: '포트폴리오', name: 'framer gallery', url: 'https://www.framer.com/gallery/', desc: '포트폴리오 자료', favicon: '', preview: '' },
     { id: '36', tab: 'site', category: '포트폴리오', name: 'css design awards', url: 'https://cssdesignawards.com/', desc: 'mobbin css 디자인 어워드', favicon: '', preview: '' },
     { id: '37', tab: 'site', category: '포트폴리오', name: 'siteinspire', url: 'https://www.siteinspire.com/websites/category/portfolio/page/5', desc: '포트폴리오 자료', favicon: '', preview: '' },
-    { id: '41', tab: 'site', category: '포트폴리오', name: 'saaspo', url: 'https://saaspo.com/', desc: '포트폴리오 자료', favicon: '', preview: '' },
+    { id: '41', tab: 'site', category: '포트폴리오', name: 'recent', url: 'https://recent.design/websites', desc: '여러가지 아카이브', favicon: '', preview: '' },
     { id: '44', tab: 'site', category: '포트폴리오', name: 'inspo', url: 'https://www.details.so/inspo', desc: '포트폴리오 자료', favicon: '', preview: '' },
     { id: '48', tab: 'site', category: '포트폴리오', name: 'savee', url: 'https://marketplace.savee.com/', desc: '포트폴리오 자료', favicon: '', preview: '' },
     { id: '50', tab: 'site', category: '포트폴리오', name: 'webinspoo', url: 'https://www.webinspoo.com/', desc: '포트폴리오 자료', favicon: '', preview: '' },
@@ -146,6 +146,7 @@ export const ARCHIVE_ITEMS_BY_CATEGORY: Record<ArchiveItemCategory, ArchiveItem[
     { id: '39', tab: 'site', category: '기타', name: 'texturelabs', url: 'https://texturelabs.org/', desc: '무료 텍스처', favicon: '', preview: '' },
     { id: '64', tab: 'site', category: '기타', name: 'ray', url: 'https://ray.so/#theme=mono&code=IyDtg5zqt7g', desc: '코드 이미지 생성', favicon: '', preview: '' },
     { id: '65', tab: 'site', category: '기타', name: 'carbon', url: 'https://carbon.now.sh/', desc: '코드 이미지 생성', favicon: '', preview: '' },
+    { id: '90', tab: 'site', category: '기타', name: 'deck gallery', url: 'https://www.deck.gallery/', desc: 'ppt 슬라이드', favicon: '', preview: '' },
   ]
 }
 

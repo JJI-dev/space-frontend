@@ -10,6 +10,10 @@ export interface LogPost {
   date: string
   tags: string[]
   thumb?: string
+  /** 상세 상단(커버) 배경색 (예: '#0048FF'). 없으면 기본색 */
+  color?: string
+  /** cover 글자색 (생략 시 배경 밝기로 자동 검정/흰색) */
+  textColor?: string
   content?: string
 }
 

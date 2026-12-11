@@ -13,7 +13,29 @@
   -webkit-backdrop-filter: blur(10px);
   z-index: 100;
   /* 헤더 하단 선 없음 */
+  transition: background .25s, backdrop-filter .25s, transform .3s;
 }
+
+/* Log · Life 상세 맨 위: 배경 투명 → 커버 위에 헤더가 겹쳐 보임 (스크롤하면 원래 배경)
+   글자/아이콘 색은 커버 글자색(--overlay-fg, Header.tsx에서 설정)을 따름 */
+.overlay {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  --_fg: var(--overlay-fg, var(--black));
+  --search-fill: transparent;
+  color: var(--_fg);
+}
+.overlay .logo svg,
+.overlay .contactBtn,
+.overlay .searchBtn,
+.overlay .hamBtn { color: var(--_fg); }
+.overlay .navLink { color: var(--_fg); opacity: .7; }
+.overlay .navLink:hover { opacity: 1; background: color-mix(in srgb, var(--_fg) 12%, transparent); }
+.overlay .navLink.active { color: var(--_fg); opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.overlay .logo:hover,
+.overlay .contactBtn:hover { background: color-mix(in srgb, var(--_fg) 12%, transparent); }
+.overlay .sep { background: color-mix(in srgb, var(--_fg) 30%, transparent); }
 
 /* Logo */
 .logo {

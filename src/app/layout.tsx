@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
+import '@jji/ui/styles.css'
 import './globals.css'
+import { TopButton } from '@jji/ui'
 import Header from '@/components/layout/Header'
+import { Analytics } from '@vercel/analytics/next'
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import CursorAnimation from '@/components/ui/CursorAnimation'
 
@@ -48,6 +51,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main style={{ paddingTop: 'var(--header-h)' }}>
           {children}
         </main>
+        {/* Vercel Web Analytics — 페이지별 조회수는 Vercel 대시보드 > Analytics 에서 확인 */}
+        <Analytics />
+        <TopButton />
       </body>
     </html>
   )

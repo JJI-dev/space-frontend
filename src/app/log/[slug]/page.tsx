@@ -6,7 +6,6 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import { LOG_POSTS } from '@/lib/data/index' 
 import { notFound } from 'next/navigation'
 import LogDetailClient from './LogDetailClient'
-import styles from './detail.module.css'
 
 export function generateStaticParams() {
   return LOG_POSTS.flatMap((p) => [{ slug: p.slug }, { slug: p.id }])
@@ -83,7 +82,7 @@ export default async function LogDetailPage({ params }: { params: Promise<{ slug
         </p>
         
         {/* ✨ 주소가 /log 로 수정되었습니다! */}
-        <Link href="/log" className={styles.backBtn}>
+        <Link href="/log" style={{ display: 'inline-block', padding: '12px 24px', background: 'var(--black)', color: 'var(--white)', borderRadius: '100px', fontSize: '14px', fontWeight: 600 }}>
           목록으로 돌아가기
         </Link>
       </div>
@@ -94,17 +93,10 @@ export default async function LogDetailPage({ params }: { params: Promise<{ slug
   } catch(e) { notFound() }
   
   const { content } = matter(fileContent)
-  const components = {
-    h2: (props: any) => <h2 className={`${styles.h2} ${styles.revealOnScroll}`} {...props} />,
-    h3: (props: any) => <h3 className={`${styles.h3} ${styles.revealOnScroll}`} {...props} />,
-    p: (props: any) => <p className={`${styles.p} ${styles.revealOnScroll}`} {...props} />,
-    ol: (props: any) => <ol className={`${styles.ol} ${styles.revealOnScroll}`} {...props} />,
-    pre: (props: any) => <pre className={`${styles.codeBlock} ${styles.revealOnScroll}`} {...props} />,
-  }
 
   return (
     <LogDetailClient post={post} allPosts={LOG_POSTS}>
-      <MDXRemote source={content} components={components} />
+      <MDXRemote source={content} />
     </LogDetailClient>
   )
 }

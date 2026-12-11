@@ -6,7 +6,6 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import { books } from '@/lib/data/book' 
 import { notFound } from 'next/navigation'
 import BookDetailClient from './BookDetailClient'
-import styles from './detail.module.css'
 
 export function generateStaticParams() {
   return books.flatMap((b) => [{ slug: b.slug }, { slug: b.id }])
@@ -77,8 +76,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
           </code>
         </p>
         
-        {/* ✨ 자바스크립트 이벤트 대신 CSS 클래스로 호버 애니메이션 적용! */}
-        <Link href={`/book`} className={styles.backBtn}>
+        <Link href="/book" style={{ display: 'inline-block', padding: '12px 24px', background: 'var(--black)', color: 'var(--white)', borderRadius: '100px', fontSize: '14px', fontWeight: 600 }}>
           목록으로 돌아가기
         </Link>
       </div>
@@ -92,27 +90,10 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
   }
   
   const { content } = matter(fileContent)
-  const components = {
-    h1: (props: any) => <h1 className={`${styles.h1} ${styles.revealOnScroll}`} {...props} />,
-    h2: (props: any) => <h2 className={`${styles.h2} ${styles.revealOnScroll}`} {...props} />,
-    h3: (props: any) => <h3 className={`${styles.h3} ${styles.revealOnScroll}`} {...props} />,
-    p: (props: any) => <p className={`${styles.p} ${styles.revealOnScroll}`} {...props} />,
-    ol: (props: any) => <ol className={`${styles.ol} ${styles.revealOnScroll}`} {...props} />,
-    ul: (props: any) => <ul className={`${styles.ul} ${styles.revealOnScroll}`} {...props} />,
-    li: (props: any) => <li className={styles.olItem} {...props} />,
-    code: (props: any) => <code className={styles.inlineCode} {...props} />,
-    pre: (props: any) => <pre className={`${styles.codeBlock} ${styles.revealOnScroll}`} {...props} />,
-    a: (props: any) => <a className={styles.link} {...props} />,
-    blockquote: (props: any) => <blockquote className={`${styles.blockquote} ${styles.revealOnScroll}`} {...props} />,
-    hr: (props: any) => <hr className={styles.hr} {...props} />,
-    img: (props: any) => <img className={styles.contentImg} {...props} />,
-    strong: (props: any) => <strong className={styles.strong} {...props} />,
-    em: (props: any) => <em className={styles.em} {...props} />,
-  }
 
   return (
     <BookDetailClient book={book} allBooks={books}>
-      <MDXRemote source={content} components={components} />
+      <MDXRemote source={content} />
     </BookDetailClient>
   )
 }
