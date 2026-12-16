@@ -3,6 +3,7 @@ import path from 'path'
 import Link from 'next/link'
 import matter from 'gray-matter'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm' // 표(| a | b |) 등 GFM 문법
 import { LOG_POSTS } from '@/lib/data/index' 
 import { notFound } from 'next/navigation'
 import LogDetailClient from './LogDetailClient'
@@ -96,7 +97,7 @@ export default async function LogDetailPage({ params }: { params: Promise<{ slug
 
   return (
     <LogDetailClient post={post} allPosts={LOG_POSTS}>
-      <MDXRemote source={content} />
+      <MDXRemote source={content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
     </LogDetailClient>
   )
 }

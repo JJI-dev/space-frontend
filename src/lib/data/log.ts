@@ -93,5 +93,17 @@ export const LOG_POSTS: LogPost[] = [
       date: '2026.11.20',
       tags: ['#AI', '#프롬프트'],
       color: '#B31B1B',
+    },
+    {
+      id: '10',
+      slug: 'native-cross-hybrid-app',
+      category: 'Product',
+      title: '네이티브 · 크로스플랫폼 · 하이브리드 앱 차이 한눈에 비교',
+      excerpt: '면접에서 반대로 말했던 네이티브와 크로스플랫폼. 세 가지 앱 개발 방식의 차이와 선택 기준, 기획자가 확인해야 할 것들을 정리했다.',
+      date: '2026.12.17',
+      tags: ['#앱', '#네이티브', '#크로스플랫폼', '#하이브리드', '#웹뷰', '#PM'],
+      thumb: '/log/native-cross-hybrid-app.jpg',
+      color: '#3D2BBF',
+      textColor: '#FFFFFF',
     }
   ]
